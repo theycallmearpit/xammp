@@ -1,0 +1,48 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Uploads and user data
+public/uploads/
+public/uploads/resumes/
+public/uploads/profile/
+
+# Configuration files with sensitive data
+config/config.php
+
+# Logs
+*.log
+logs/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database files
+database/*.sql
+*.db
+*.sqlite
+
+# Temporary files
+tmp/
+temp/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Backup files
+*.bak
+*.backup

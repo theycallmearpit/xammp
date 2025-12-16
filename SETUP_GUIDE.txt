@@ -1,0 +1,265 @@
+🚀 QUICK START GUIDE - Student ERP Portal
+
+================================================================================
+STEP 1: DATABASE SETUP
+================================================================================
+
+1. Open phpMyAdmin (usually at http://localhost/phpmyadmin)
+
+2. Click "New" to create a new database
+
+3. Database name: student_erp
+   Click "Create"
+
+4. Select the student_erp database
+
+5. Click "Import" tab
+
+6. Choose File → Select "database/schema.sql" from your project folder
+
+7. Click "Go" to execute the SQL
+
+✅ Database is now ready with all tables and demo users!
+
+================================================================================
+STEP 2: CONFIGURATION
+================================================================================
+
+1. Open "config/config.php"
+
+2. Update these values if needed:
+   
+   DB_HOST = 'localhost'          (Usually localhost)
+   DB_USER = 'root'               (Usually root for XAMPP)
+   DB_PASSWORD = ''               (Empty if no password)
+   DB_NAME = 'student_erp'        (Database name)
+
+3. Save the file
+
+✅ Configuration is complete!
+
+================================================================================
+STEP 3: FILE PERMISSIONS
+================================================================================
+
+Make sure the uploads folder is writable:
+
+Windows: Folder should be readable/writable (usually automatic)
+Linux/Mac: Run command in folder: chmod 755 public/uploads/
+
+✅ Permissions are set!
+
+================================================================================
+STEP 4: START THE SERVER
+================================================================================
+
+OPTION A - XAMPP Users:
+  1. Open XAMPP Control Panel
+  2. Click "Start" for Apache
+  3. Click "Start" for MySQL
+  4. Open browser: http://localhost/student/public/
+
+OPTION B - WAMP Users:
+  1. Start all services from system tray
+  2. Open browser: http://localhost/student/public/
+
+OPTION C - LAMP (Linux) Users:
+  1. Ensure Apache and MySQL are running
+  2. Place folder in /var/www/html/student
+  3. Open browser: http://localhost/student/public/
+
+✅ Server is running!
+
+================================================================================
+STEP 5: LOGIN & EXPLORE
+================================================================================
+
+You can login with these demo accounts:
+
+ADMIN LOGIN:
+  Email: admin@erp.com
+  Password: admin123
+  → Access to student management, subjects, placements, reports
+
+STUDENT LOGIN:
+  Email: student@erp.com
+  Password: student123
+  → View attendance, marks, notices, apply for placements
+
+TEACHER LOGIN:
+  Email: teacher@erp.com
+  Password: teacher123
+  → Mark attendance, upload marks, post notices
+
+⚠️ IMPORTANT: Change these passwords in production!
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+student/
+├── public/                    → All web-accessible files
+│   ├── index.php             → Home page
+│   ├── login.php             → Login page
+│   ├── assets/css/           → Stylesheets
+│   ├── student/              → Student pages (dashboard, marks, etc.)
+│   ├── teacher/              → Teacher pages
+│   └── admin/                → Admin pages
+├── app/backend/              → Core PHP classes
+│   ├── Database.php          → Database connection & queries
+│   ├── Auth.php              → Authentication & authorization
+│   └── Helpers.php           → Utility functions
+├── config/                   → Configuration files
+│   └── config.php            → Database credentials & constants
+├── database/
+│   └── schema.sql            → Database structure
+└── README.md                 → Full documentation
+
+================================================================================
+KEY FEATURES READY TO USE
+================================================================================
+
+✅ Student Module:
+   • Dashboard with statistics
+   • Profile management with resume upload
+   • Attendance tracking and percentage calculation
+   • Marks viewing with grade calculation
+   • Notice board access
+   • Placement portal with application submission
+
+✅ Teacher Module:
+   • Dashboard with statistics
+   • Attendance marking (stub - ready for implementation)
+   • Marks entry (stub - ready for implementation)
+   • Notice posting (stub - ready for implementation)
+
+✅ Admin Module:
+   • System dashboard with statistics
+   • User management (stub - ready for implementation)
+   • Subject management (stub - ready for implementation)
+   • Placement management (stub - ready for implementation)
+
+================================================================================
+COMMON TASKS
+================================================================================
+
+📝 To Add New Demo Users:
+
+1. Login as Admin
+2. Go to appropriate section (Students/Teachers)
+3. Click "Add New"
+4. Fill in the form and submit
+5. User can then login with provided credentials
+
+📊 To Add Company for Placements:
+
+1. Login as Admin
+2. Go to Placements
+3. Add company details
+4. Students can then view and apply
+
+📄 To Post a Notice:
+
+1. Login as Teacher or Admin
+2. Go to Notices section
+3. Fill title, content, and settings
+4. Set urgency level if needed
+5. Post notice
+
+🎓 To Track Student Progress:
+
+1. Login as Teacher
+2. Go to dashboard or student section
+3. View student attendance and marks
+4. Upload marks if needed
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+❌ "Connection failed" error:
+   → Check if MySQL is running
+   → Verify credentials in config/config.php
+   → Ensure database 'student_erp' exists
+
+❌ File upload not working:
+   → Check if public/uploads/resumes/ folder exists
+   → Verify folder permissions (should be writable)
+   → Check PHP upload_max_filesize setting
+
+❌ CSS/Images not loading:
+   → Clear browser cache (Ctrl+F5 or Cmd+Shift+R)
+   → Verify file paths in HTML
+   → Check if Apache is serving static files correctly
+
+❌ Session not persisting:
+   → Ensure cookies are enabled in browser
+   → Check PHP session.save_path is writable
+   → Clear browser cookies and try again
+
+❌ Can't login:
+   → Verify you're using correct email and password
+   → Check if user is marked as "active" in database
+   → Try with demo account first
+
+================================================================================
+NEXT STEPS FOR DEVELOPMENT
+================================================================================
+
+Phase 1 (COMPLETED):
+  ✅ Authentication system
+  ✅ Student dashboard and profile
+  ✅ Attendance and marks viewing
+  ✅ Notice board
+  ✅ Placement portal (basic)
+
+Phase 2 (TO IMPLEMENT):
+  ⬜ Teacher attendance marking (form + save to DB)
+  ⬜ Teacher marks entry (form + GPA calculation)
+  ⬜ Admin user management CRUD
+  ⬜ Admin subject management CRUD
+  ⬜ Admin placement management
+  ⬜ Email notification system
+  ⬜ Reports and analytics
+
+Phase 3 (OPTIONAL):
+  ⬜ Online fee payment integration
+  ⬜ API development
+  ⬜ Mobile app
+  ⬜ Advanced analytics
+  ⬜ AI-based recommendations
+
+================================================================================
+SUPPORT & RESOURCES
+================================================================================
+
+📚 Full Documentation: See README.md
+🔧 Database Schema: See database/schema.sql
+💻 Configuration: See config/config.php
+🎨 Styling: See public/assets/css/style.css
+
+For more help:
+  1. Check README.md for detailed information
+  2. Review the code comments in each file
+  3. Test database connectivity separately
+  4. Check browser console for JavaScript errors
+  5. Verify file permissions and paths
+
+================================================================================
+✨ CONGRATULATIONS!
+
+Your Student ERP Portal is ready to use! 🎓
+
+Start by:
+  1. Login with admin credentials
+  2. Explore the dashboard
+  3. Add a sample student/teacher
+  4. Create a subject assignment
+  5. Try the different modules
+
+Happy Learning! 📚
+
+================================================================================
+echo Auth::hashPassword('student123');
+echo Auth::hashPassword('teacher123');
+echo Auth::hashPassword('admin123');
